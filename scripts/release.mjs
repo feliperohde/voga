@@ -9,7 +9,7 @@
 //   node scripts/release.mjs [app repo, default ../voga] [--dry-run]
 // --dry-run checks the files and prints the gh command without running it. Needs `gh auth login`.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -42,12 +42,16 @@ const plist = join(bundle, 'macos/Voga.app/Contents/Info.plist');
 const built = existsSync(plist) ? execFileSync('plutil', ['-extract', 'CFBundleShortVersionString', 'raw', plist], { encoding: 'utf8' }).trim() : 'unknown';
 if (built !== version) fail(`the app in ${join(bundle, 'macos')} is version ${built}, not ${version}: build again`);
 
-// The version's entry in RELEASE_NOTES.md ("## [x.y.z] - date" up to the next "## [")
+// RELEASE_NOTES.md from the version's entry ("## [x.y.z] - date") down to the last version released here: the
+// computers update from that one, so they read every version in between (0.5.0 and 0.5.1 went only to the phone).
+// One version: its entry without the heading, which the release's title repeats. Several: each with its heading
+const last = execFileSync('gh', ['release', 'view', '--repo', REPO, '--json', 'tagName', '--jq', '.tagName'], { encoding: 'utf8' }).trim().slice(1);
 const lines = readFileSync(join(app, 'RELEASE_NOTES.md'), 'utf8').split('\n');
 const start = lines.findIndex((line) => line.startsWith(`## [${version}]`));
 if (start === -1) fail(`RELEASE_NOTES.md has no "## [${version}]" entry`);
-const end = lines.findIndex((line, i) => i > start && line.startsWith('## ['));
-const notes = lines.slice(start + 1, end === -1 ? undefined : end).join('\n').trim();
+const next = lines.findIndex((line, i) => i > start && line.startsWith('## ['));
+const end = lines.findIndex((line, i) => i > start && line.startsWith(`## [${last}]`));
+const notes = (end > next ? lines.slice(start, end) : lines.slice(start + 1, next === -1 ? undefined : next)).join('\n').trim();
 
 const work = mkdtempSync(join(tmpdir(), 'voga-release-'));
 const notesFile = join(work, 'notes.md');
@@ -56,8 +60,13 @@ writeFileSync(notesFile, `${notes}\n\n---\nPara Mac com Apple Silicon (.dmg), Wi
 // Windows and Linux: the files of the tag's last successful build in the app repo's GitHub Actions
 const runs = JSON.parse(execFileSync('gh', ['run', 'list', '--repo', APP_REPO, '--workflow', 'build.yml', '--branch', tag, '--status', 'success', '--limit', '1', '--json', 'databaseId'], { encoding: 'utf8' }));
 if (!runs.length) fail(`no successful build of ${tag} in ${APP_REPO}'s Actions: push the tag there (git push origin ${tag}) and wait for it`);
-const ci = join(work, 'ci');
-execFileSync('gh', ['run', 'download', String(runs[0].databaseId), '--repo', APP_REPO, '--dir', ci], { stdio: 'inherit' });
+// Kept per build, so the real run after --dry-run does not download them again (in a .part folder until complete)
+const ci = join(tmpdir(), `voga-ci-${runs[0].databaseId}`);
+if (!existsSync(ci)) {
+	rmSync(`${ci}.part`, { recursive: true, force: true });
+	execFileSync('gh', ['run', 'download', String(runs[0].databaseId), '--repo', APP_REPO, '--dir', `${ci}.part`], { stdio: 'inherit' });
+	renameSync(`${ci}.part`, ci);
+}
 const exe = join(ci, 'voga-Windows/nsis', `Voga_${version}_x64-setup.exe`);
 const deb = join(ci, 'voga-Linux/deb', `Voga_${version}_amd64.deb`);
 const appImage = join(ci, 'voga-Linux/appimage', `Voga_${version}_amd64.AppImage`);
@@ -69,7 +78,7 @@ const signed = join(work, 'updater');
 mkdirSync(signed);
 for (const file of [updater, exe, appImage]) for (const name of [file, `${file}.sig`]) copyFileSync(name, join(signed, name.split('/').pop()));
 const manifest = join(work, 'latest.json');
-execFileSync('node', [join(app, 'scripts/generate-update-manifest-github.js'), version, signed, manifest], { stdio: ['ignore', 'ignore', 'inherit'] });
+execFileSync('node', [join(app, 'scripts/generate-update-manifest-github.js'), version, signed, manifest, notes], { stdio: ['ignore', 'ignore', 'inherit'] });
 const { platforms } = JSON.parse(readFileSync(manifest, 'utf8'));
 const expected = { 'darwin-aarch64': 'Voga.app.tar.gz', 'windows-x86_64': `Voga_${version}_x64-setup.exe`, 'linux-x86_64': `Voga_${version}_amd64.AppImage` };
 for (const [platform, file] of Object.entries(expected)) {
