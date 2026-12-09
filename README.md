@@ -1,6 +1,6 @@
 # Voga
 
-O Voga é um app para Mac que acompanha políticos brasileiros. Ele junta discursos, entrevistas, vídeos, notícias e os dados oficiais da Câmara, do Senado e do TSE sobre quem você acompanha, e aponta onde uma promessa foi cumprida ou contradita, com o registro ao lado. O que a IA encontra é sugestão: só conta o que você confirmar.
+O Voga é um app para Windows, Mac e Linux que acompanha políticos brasileiros e o dinheiro público das cidades. Ele junta discursos, entrevistas, vídeos, notícias e os dados oficiais da Câmara, do Senado e do TSE sobre quem você acompanha, e aponta onde uma promessa foi cumprida ou contradita, com o registro ao lado. O que a IA encontra é sugestão: só conta o que você confirmar.
 
 **Site:** https://feliperohde.github.io/voga/
 
@@ -8,15 +8,15 @@ O Voga é um app para Mac que acompanha políticos brasileiros. Ele junta discur
 
 ## Baixar
 
-A versão mais recente fica em [Releases](https://github.com/feliperohde/voga/releases/latest): baixe o arquivo `.dmg`. É para Mac com Apple Silicon (M1 ou mais novo), assinado e verificado pela Apple.
+A versão mais recente fica em [Releases](https://github.com/feliperohde/voga/releases/latest):
 
-1. Abra o `.dmg` e arraste o Voga para a pasta Aplicativos.
-2. Abra o Voga. Na primeira vez, o macOS pergunta se você quer abrir um app baixado da internet: clique em **Abrir**.
-3. Na tela inicial, baixe os modelos de IA que rodam no computador ou conecte a IA que você já usa.
+- **Windows** 10 e 11, 64 bits: o instalador `Voga_<versão>_x64-setup.exe`.
+- **Mac** com Apple Silicon (M1 ou mais novo): o `.dmg`, assinado e verificado pela Apple.
+- **Linux** de 64 bits: o `.deb` para Ubuntu, Debian e Mint, ou o `.AppImage` para as outras distribuições.
 
-Depois disso, o Voga procura versões novas sozinho ao abrir.
+Os passos de cada sistema estão no site, em [Instalar](https://feliperohde.github.io/voga/#instalar). Depois de instalado, o Voga procura versões novas sozinho ao abrir.
 
-Os outros arquivos de cada versão (`Voga.app.tar.gz`, `.sig` e `latest.json`) são das atualizações automáticas: não é preciso baixá-los.
+Os outros arquivos de cada versão (`Voga.app.tar.gz`, os `.sig` e `latest.json`) são das atualizações automáticas: não é preciso baixá-los.
 
 ## O que há neste repositório
 

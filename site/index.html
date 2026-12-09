@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Voga: o que o político prometeu, ao lado do que ele fez</title>
-	<meta name="description" content="App para Windows, Mac e Linux que acompanha políticos brasileiros: junta discursos, vídeos, notícias e os dados oficiais da Câmara, do Senado e do TSE e aponta onde uma promessa foi cumprida ou contradita, com o registro ao lado.">
+	<meta name="description" content="App para Windows, Mac e Linux que acompanha políticos brasileiros: junta discursos, vídeos, notícias e os dados oficiais da Câmara, do Senado e do TSE e aponta onde uma promessa foi cumprida ou contradita, com o registro ao lado. Também acompanha as licitações, os contratos e o orçamento da sua cidade.">
 	<link rel="canonical" href="https://feliperohde.github.io/voga/">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="pt_BR">
@@ -37,6 +37,7 @@
 			<nav class="nav" aria-label="Seções">
 				<a href="#fontes">Fontes</a>
 				<a href="#promessas">Promessas</a>
+				<a href="#cidades">Cidades</a>
 				<a href="#ao-vivo">Ao vivo</a>
 				<a href="#dados">Seus dados</a>
 				<a href="#instalar">Instalar</a>
@@ -60,6 +61,7 @@
 					<nav class="menu-panel" aria-label="Seções">
 						<a href="#fontes">Fontes</a>
 						<a href="#promessas">Promessas</a>
+						<a href="#cidades">Cidades</a>
 						<a href="#ao-vivo">Ao vivo</a>
 						<a href="#dados">Seus dados</a>
 						<a href="#instalar">Instalar</a>
@@ -123,7 +125,8 @@
 				<div><dt>Senado Federal</dt><dd>Votações, inclusive as secretas e as ausências, projetos e discursos.</dd></div>
 				<div><dt>TSE</dt><dd>Candidaturas, coligação, resultado, bens declarados e a proposta de governo registrada.</dd></div>
 				<div><dt>Portal da Transparência e Transferegov</dt><dd>Cada emenda parlamentar, quem recebeu o dinheiro e as emendas Pix.</dd></div>
-				<div><dt>PNCP</dt><dd>Licitações e contratos da prefeitura de um prefeito que você vincular.</dd></div>
+				<div><dt>PNCP</dt><dd>Licitações, contratos e aditivos da prefeitura de uma cidade que você acompanha ou de um prefeito que você vincular.</dd></div>
+				<div><dt>SICONFI, do Tesouro Nacional</dt><dd>O orçamento das cidades que você acompanha, por área: o previsto e o que já foi gasto.</dd></div>
 				<div><dt>ALESP</dt><dd>Projetos e gastos de gabinete dos deputados estaduais de São Paulo.</dd></div>
 				<div><dt>Portais de transparência dos estados</dt><dd>As emendas dos deputados estaduais de São Paulo, Minas Gerais, Espírito Santo e Bahia, com o órgão, o objeto, a cidade, os valores e quem recebeu.</dd></div>
 				<div><dt>Diários oficiais</dt><dd>Os trechos que citam a pessoa nos diários de centenas de prefeituras, pelo Querido Diário.</dd></div>
@@ -159,6 +162,22 @@
 				<img class="dark" src="screenshots/map-dark.webp" width="2880" height="1800" loading="lazy" alt="Mapa do Voga com uma gráfica aberta no painel: razão social, situação ativa, atividade, uma sanção do CEIS, o sócio e os pagamentos de gabinete, de emenda e de contrato da prefeitura.">
 				<figcaption>Uma empresa que recebeu da cota parlamentar, de uma emenda e da prefeitura, com uma sanção do CEIS.</figcaption>
 			</figure>
+		</section>
+
+		<section class="rail section" id="cidades">
+			<div class="section-head">
+				<h2>O dinheiro público da sua cidade</h2>
+				<p>No Início, em Acompanhar uma cidade, você busca a cidade pelo nome. O Voga passa a coletar dos registros oficiais as licitações e os contratos da prefeitura publicados no PNCP desde janeiro de 2025 e o orçamento por área do SICONFI, do Tesouro Nacional. Não precisa de IA.</p>
+			</div>
+			<dl class="sources">
+				<div><dt>Licitações</dt><dd>O valor estimado ao lado do homologado.</dd></div>
+				<div><dt>Contratos e aditivos</dt><dd>O valor e o prazo de quando o contrato foi assinado e os de agora, com o que cada termo aditivo mudou, a licitação de origem e a empresa.</dd></div>
+				<div><dt>Orçamento</dt><dd>Por área, como saúde, educação e urbanismo: quanto estava previsto para o ano e quanto já foi gasto (liquidado).</dd></div>
+				<div><dt>Maiores fornecedores</dt><dd>Quem mais recebeu da prefeitura, cada empresa com o cadastro da Receita e conferida nas listas de sanções. Uma sanção é um fato publicado, não uma acusação.</dd></div>
+				<div><dt>Sinais para conferir</dt><dd>Licitação homologada quase sem desconto, contrato que cresceu mais de 25% com os aditivos, empresa aberta menos de seis meses antes de assinar, um fornecedor com mais da metade do que um órgão contratou no ano. Cada sinal vem com a conta e os registros. Não é acusação: diferenças têm muitas razões legais.</dd></div>
+				<div><dt>Alertas</dt><dd>O sino no Início reúne o que mudou nos últimos dias: contratos novos, licitações abertas para propostas, aditivos, contratos que terminam na semana e sinais em registros recentes.</dd></div>
+			</dl>
+			<p class="small">Numa cidade grande, o mandato inteiro leva algumas horas para chegar, dois meses por vez. O orçamento mostra o valor liquidado (a despesa reconhecida), não o pago.</p>
 		</section>
 
 		<section class="rail section split split-reverse" id="ao-vivo">
@@ -236,7 +255,7 @@
 						<tr><th scope="col">Para onde</th><th scope="col">O que vai</th><th scope="col">Quando</th></tr>
 					</thead>
 					<tbody>
-						<tr><th scope="row">Os sites e serviços das suas fontes</th><td>O pedido de cada página ou registro, com o Voga identificado. Câmara, Senado, TSE, Portal da Transparência, PNCP, IBGE (para achar a prefeitura), ALESP, os portais de transparência de São Paulo, Minas Gerais, Espírito Santo e Bahia, Querido Diário e os sites e feeds que você adicionar.</td><td>Quando cada fonte roda</td></tr>
+						<tr><th scope="row">Os sites e serviços das suas fontes</th><td>O pedido de cada página ou registro, com o Voga identificado. Câmara, Senado, TSE, Portal da Transparência, PNCP, Tesouro Nacional (a lista das cidades e o orçamento de cada uma), IBGE (para achar a prefeitura), ALESP, os portais de transparência de São Paulo, Minas Gerais, Espírito Santo e Bahia, Querido Diário e os sites e feeds que você adicionar.</td><td>Quando cada fonte roda</td></tr>
 						<tr><th scope="row">Os sites das notícias, vídeos e posts</th><td>O pedido de cada imagem. A cópia guardada é baixada uma vez, com o Voga identificado. Carregando do site (no padrão, só enquanto não há cópia), o pedido vai a cada vez que a notícia aparece, e o site vê esse acesso.</td><td>A cópia, depois da coleta; a do site, ao mostrar a notícia</td></tr>
 						<tr><th scope="row">Bing Notícias e YouTube</th><td>Os nomes e temas que você acompanha.</td><td>Nas buscas de notícias e de vídeos</td></tr>
 						<tr><th scope="row">minhareceita.org</th><td>O CNPJ de cada empresa do Mapa.</td><td>Quando uma empresa aparece ou você pede os dados</td></tr>
